@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "travel-rag-offline"
+version = "0.1.0"
+description = "Offline travel blog RAG with Crawl4AI, LlamaIndex, ChromaDB, Ollama, and a local FastAPI UI."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "chromadb>=0.5.5,<1.0.0",
+  "crawl4ai==0.4.248",
+  "fastapi>=0.111.1,<1.0.0",
+  "llama-index-core>=0.10.60,<0.13.0",
+  "llama-index-embeddings-huggingface>=0.2.0,<0.6.0",
+  "llama-index-llms-ollama>=0.1.4,<0.6.0",
+  "llama-index-vector-stores-chroma>=0.1.8,<0.5.0",
+  "sentence-transformers>=2.7.0,<4.0.0",
+  "uvicorn>=0.30.0,<1.0.0",
+]
+
+[project.scripts]
+travel-rag = "travel_rag.cli:main"
+
+[tool.setuptools]
+packages = ["travel_rag"]
